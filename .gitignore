@@ -1,0 +1,21 @@
+# Compiled corpus, runtime API text cache & raw Finlex XML data
+raw_data/
+dist/
+.cache/
+
+# Frontend build & dependencies
+web/node_modules/
+web/dist/
+web/public/data/
+web/.vite/
+*.tsbuildinfo
+
+# Python ETL caches & virtualenvs
+etl/.venv/
+**/__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# OS & editor files
+.DS_Store
+*.log

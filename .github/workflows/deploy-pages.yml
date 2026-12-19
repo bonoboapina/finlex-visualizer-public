@@ -1,0 +1,93 @@
+name: Deploy Finlex Visualizer to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main
+      - master
+      - feat/gh-pages-static
+  schedule:
+    # Weekly refresh of the top 50 consolidated Finnish laws (Mondays 04:00 UTC)
+    - cron: '0 4 * * 1'
+  workflow_dispatch:
+    inputs:
+      force_refresh:
+        description: 'Bypass cached bundles and re-fetch all 50 laws from Finlex API'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up uv & Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: '3.12'
+          enable-cache: true
+
+      - name: Set up Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/package-lock.json
+
+      - name: Restore cached static Finlex bundles
+        uses: actions/cache@v4
+        with:
+          path: web/public/data
+          key: finlex-top50-v1-${{ github.run_id }}
+          restore-keys: |
+            finlex-top50-v1-
+
+      - name: Build top-50 static Finlex corpus (text-only .json.gz)
+        env:
+          FORCE_REFRESH: ${{ github.event_name == 'schedule' || inputs.force_refresh }}
+        run: |
+          uv sync --directory etl
+          if [ "$FORCE_REFRESH" = "true" ]; then
+            rm -rf web/public/data
+            SKIP_FLAG=""
+          else
+            SKIP_FLAG="--skip-existing"
+          fi
+          uv run --directory etl finlex-build-static --out ../web/public/data --concurrency 2 --act-workers 1 $SKIP_FLAG
+
+      - name: Build static web SPA for GitHub Pages
+        working-directory: web
+        run: |
+          REPO_NAME="${GITHUB_REPOSITORY#*/}"
+          export VITE_BASE_PATH="/${REPO_NAME}/"
+          npm ci
+          npm test
+          npm run build
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: web/dist
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4

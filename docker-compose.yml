@@ -1,0 +1,23 @@
+services:
+  web:
+    image: node:22-alpine
+    working_dir: /app/web
+    volumes:
+      - .:/app
+      - finlex_web_node_modules:/app/web/node_modules
+    ports:
+      - "5173:5173"
+    command: sh -c "npm ci && npm run dev -- --host 0.0.0.0"
+
+  builder:
+    profiles: ["build"]
+    image: ghcr.io/astral-sh/uv:python3.12-bookworm-slim
+    working_dir: /app/etl
+    volumes:
+      - .:/app
+      - finlex_api_venv:/app/etl/.venv
+    command: sh -c "uv sync && uv run finlex-build-static --out ../web/public/data --skip-existing"
+
+volumes:
+  finlex_api_venv:
+  finlex_web_node_modules:

@@ -1,0 +1,19 @@
+{
+  "name": "Finlex Diff — Ajantasaistettu lainsäädäntö",
+  "short_name": "Finlex Diff",
+  "description": "IDE-style legal diff, blame gutter, timeline rail, and spatial canvas for Finnish consolidated legislation.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f4f0",
+  "theme_color": "#1d5b9b",
+  "lang": "fi",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

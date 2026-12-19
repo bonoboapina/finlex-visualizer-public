@@ -1,0 +1,816 @@
+{
+  "generated_at": "2026-12-17T21:14:21Z",
+  "filesystem": {
+    "years_count": 141,
+    "year_min": "1734",
+    "year_max": "2026",
+    "total_acts": 56590,
+    "acts_with_zero_fin_versions": 0,
+    "acts_with_single_fin_version": 54638,
+    "acts_with_multiple_fin_versions": 1952,
+    "total_fin_snapshots": 66582,
+    "total_swe_snapshots": 66577,
+    "lang_folder_patterns": {
+      "fin@": 66582,
+      "swe@": 66577
+    },
+    "version_tag_patterns": {
+      "empty (base)": 42734,
+      "YYYYNNNN (8 digits)": 23848
+    },
+    "unexpected_act_children": {},
+    "unexpected_xml_names": {},
+    "media_locations": {
+      "act_root/media": 1064,
+      "act_root/media/corrigenda": 1064,
+      "lang_version/media": 1020
+    },
+    "top_15_most_versioned_acts": [
+      {
+        "work_id": "1889/39-001",
+        "fin_versions": 136
+      },
+      {
+        "work_id": "2002/1290",
+        "fin_versions": 96
+      },
+      {
+        "work_id": "1992/1535",
+        "fin_versions": 94
+      },
+      {
+        "work_id": "2004/1224",
+        "fin_versions": 83
+      },
+      {
+        "work_id": "2008/878",
+        "fin_versions": 76
+      },
+      {
+        "work_id": "2004/301",
+        "fin_versions": 74
+      },
+      {
+        "work_id": "2002/672",
+        "fin_versions": 65
+      },
+      {
+        "work_id": "1993/1501",
+        "fin_versions": 61
+      },
+      {
+        "work_id": "2017/320",
+        "fin_versions": 61
+      },
+      {
+        "work_id": "1995/1558",
+        "fin_versions": 56
+      },
+      {
+        "work_id": "2014/527",
+        "fin_versions": 55
+      },
+      {
+        "work_id": "2014/917",
+        "fin_versions": 51
+      },
+      {
+        "work_id": "2011/806",
+        "fin_versions": 44
+      },
+      {
+        "work_id": "1998/555",
+        "fin_versions": 43
+      },
+      {
+        "work_id": "1734/4-000",
+        "fin_versions": 42
+      }
+    ],
+    "version_count_buckets": {
+      "0": 0,
+      "1": 54638,
+      "2-5": 1356,
+      "6-20": 516,
+      "21-50": 68,
+      "51+": 12
+    }
+  },
+  "xml_audit": {
+    "sample_acts_count": 347,
+    "snapshots_parsed": 772,
+    "root_doc_types": {
+      "act": 772
+    },
+    "act_contains_vals": {
+      "multipleVersions": 772
+    },
+    "namespaces_seen": {
+      "http://docs.oasis-open.org/legaldocml/ns/akn/3.0": 772,
+      "http://data.finlex.fi/schema/finlex": 772,
+      "http://www.w3.org/2001/XMLSchema-instance": 771
+    },
+    "meta_sections": {
+      "identification": 772,
+      "references": 772,
+      "proprietary": 772,
+      "classification": 421
+    },
+    "standard_akn_temporal_markers": {},
+    "body_children_tags": {
+      "hcontainer[@name=statuteProvisionsWrapper]": 554,
+      "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]": 472,
+      "hcontainer[@name=conclusions]": 394,
+      "hcontainer[@name=contentAbsent]": 216,
+      "hcontainer[@name=attachments]": 122,
+      "hcontainer[@name=entryIntoForceStart]": 33,
+      "hcontainer[@name=entryIntoForce]": 18,
+      "hcontainer[@name=statuteTextWrapper]": 2
+    },
+    "hierarchy_tags": {
+      "subsection": 161979,
+      "paragraph": 94430,
+      "section": 68013,
+      "hcontainer": 28977,
+      "intro": 21332,
+      "chapter": 5710,
+      "crossHeading": 3832,
+      "subparagraph": 3515,
+      "part": 542,
+      "wrapUp": 482
+    },
+    "finlex_tags": {
+      "ref": 41075,
+      "statuteReference": 38440,
+      "inForce": 25681,
+      "dateEntryIntoForce": 25681,
+      "noteEditorial": 23601,
+      "corrigendum": 2635,
+      "datePublished": 2053,
+      "dateInForceEnd": 922,
+      "documentYear": 772,
+      "typeStatute": 772,
+      "isInForce": 772,
+      "administrativeBranch": 615,
+      "amendedBy": 588,
+      "corrigenda": 370,
+      "repeals": 328,
+      "issuedUnderThisAct": 316,
+      "issuedUnderActs": 249,
+      "issuedUnderAmendmentsOfThisAct": 192,
+      "repealedBy": 149,
+      "commonName": 106,
+      "latex": 3
+    },
+    "inline_and_content_tags": {
+      "p": 379403,
+      "content": 269001,
+      "num": 169195,
+      "heading": 80483,
+      "ref": 57442,
+      "td": 30356,
+      "i": 20543,
+      "tr": 11103,
+      "block": 7546,
+      "img": 6683,
+      "a": 4540,
+      "FRBRdate": 3999,
+      "FRBRthis": 2316,
+      "FRBRuri": 2316,
+      "FRBRauthor": 2316,
+      "FRBRalias": 2303,
+      "TLCRole": 1544,
+      "TLCOrganization": 1387,
+      "b": 1307,
+      "table": 1142,
+      "akomaNtoso": 772,
+      "act": 772,
+      "meta": 772,
+      "identification": 772,
+      "FRBRWork": 772,
+      "FRBRcountry": 772,
+      "FRBRsubtype": 772,
+      "FRBRnumber": 772,
+      "FRBRprescriptive": 772,
+      "FRBRauthoritative": 772,
+      "FRBRExpression": 772,
+      "FRBRlanguage": 772,
+      "FRBRManifestation": 772,
+      "FRBRformat": 772,
+      "references": 772,
+      "TLCConcept": 772,
+      "proprietary": 772,
+      "preface": 772,
+      "docNumber": 772,
+      "docTitle": 772
+    },
+    "eid_stats": {
+      "total_elements_with_eid": 451002,
+      "elements_with_v8_suffix": 260246,
+      "other_v_suffix_samples": {},
+      "canonical_eid_collisions_count": 40,
+      "canonical_eid_collisions_samples": [
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_2__sec_6__subsec_1",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20060244"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_17__sec_18__subsec_2",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_17__sec_18__subsec_2__intro",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__introv20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__introv19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_17__sec_18__subsec_2__para_1",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__para_1v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__para_1v19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_17__sec_18__subsec_2__para_2",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__para_2v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__para_2v20100758",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__para_2v19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "canonical": "chp_17__sec_18__subsec_2__para_3",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__para_3v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__para_3v19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20060244"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__intro",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__introv20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__introv20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_1",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_1v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_1v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_2",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_2v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_2v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_3",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_3v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_3v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_4",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_4v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_4v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_5",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_5v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_5v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_6",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_6v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_6v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_7",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_7v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_7v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_8",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_8v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_8v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_2__sec_6__subsec_1__para_9",
+          "raws": [
+            "chp_2v19911052__sec_6v19911052__subsec_1v20150372__para_9v20150372",
+            "chp_2v19911052__sec_6v19911052__subsec_1v20080811__para_9v20080811"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_17__sec_18__subsec_2",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_17__sec_18__subsec_2__intro",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__introv20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__introv19970690"
+          ]
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "canonical": "chp_17__sec_18__subsec_2__para_1",
+          "raws": [
+            "chp_17v19480571__sec_18v19970690__subsec_2v20110817__para_1v20110817",
+            "chp_17v19480571__sec_18v19970690__subsec_2v19970690__para_1v19970690"
+          ]
+        }
+      ],
+      "hierarchy_nodes_missing_eid": {
+        "paragraph": 21
+      },
+      "hierarchy_nodes_missing_num": {
+        "subsection": 161979,
+        "paragraph": 2435,
+        "subparagraph": 539,
+        "section": 41
+      }
+    },
+    "version_anomalies": {
+      "frbr_version_mismatch_folder_samples": [
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20260980",
+          "FRBRversionNumber": "20260885"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20261177",
+          "FRBRversionNumber": "20260885"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20260976",
+          "FRBRversionNumber": "20260795"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20261059",
+          "FRBRversionNumber": "20260795"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20261070",
+          "FRBRversionNumber": "20260795"
+        },
+        {
+          "work_id": "2018/729",
+          "folder": "fin@20261079",
+          "FRBRversionNumber": "20260281"
+        },
+        {
+          "work_id": "1992/1535",
+          "folder": "fin@20261099",
+          "FRBRversionNumber": "20260873"
+        },
+        {
+          "work_id": "1992/1535",
+          "folder": "fin@20261172",
+          "FRBRversionNumber": "20260873"
+        },
+        {
+          "work_id": "1992/1535",
+          "folder": "fin@20261195",
+          "FRBRversionNumber": "20260873"
+        },
+        {
+          "work_id": "1992/1535",
+          "folder": "fin@20261206",
+          "FRBRversionNumber": "20260873"
+        },
+        {
+          "work_id": "1992/1535",
+          "folder": "fin@20261207",
+          "FRBRversionNumber": "20260873"
+        },
+        {
+          "work_id": "2004/1224",
+          "folder": "fin@20260985",
+          "FRBRversionNumber": "20260703"
+        },
+        {
+          "work_id": "2008/878",
+          "folder": "fin@20260935",
+          "FRBRversionNumber": "20260782"
+        },
+        {
+          "work_id": "2004/301",
+          "folder": "fin@20260912",
+          "FRBRversionNumber": "20260577"
+        },
+        {
+          "work_id": "2002/672",
+          "folder": "fin@20261063",
+          "FRBRversionNumber": "20260815"
+        },
+        {
+          "work_id": "2002/672",
+          "folder": "fin@20261169",
+          "FRBRversionNumber": "20260815"
+        },
+        {
+          "work_id": "1993/1501",
+          "folder": "fin@20260989",
+          "FRBRversionNumber": "20260597"
+        },
+        {
+          "work_id": "2017/320",
+          "folder": "fin@20261213",
+          "FRBRversionNumber": "20260646"
+        },
+        {
+          "work_id": "1995/1558",
+          "folder": "fin@20260990",
+          "FRBRversionNumber": "20260282"
+        },
+        {
+          "work_id": "2014/527",
+          "folder": "fin@20261027",
+          "FRBRversionNumber": "20260617"
+        },
+        {
+          "work_id": "2011/806",
+          "folder": "fin@20260977",
+          "FRBRversionNumber": "20260883"
+        },
+        {
+          "work_id": "2011/806",
+          "folder": "fin@20261061",
+          "FRBRversionNumber": "20260883"
+        },
+        {
+          "work_id": "2010/1207",
+          "folder": "fin@20261222",
+          "FRBRversionNumber": "20260615"
+        },
+        {
+          "work_id": "2025/920",
+          "folder": "fin@20261157",
+          "FRBRversionNumber": "20260572"
+        },
+        {
+          "work_id": "2015/819",
+          "folder": "fin@20261134",
+          "FRBRversionNumber": "20251187"
+        },
+        {
+          "work_id": "2023/380",
+          "folder": "fin@20261203",
+          "FRBRversionNumber": "20260887"
+        },
+        {
+          "work_id": "2018/223",
+          "folder": "fin@20261204",
+          "FRBRversionNumber": "20240744"
+        },
+        {
+          "work_id": "1996/1266",
+          "folder": "fin@20260991",
+          "FRBRversionNumber": "20260598"
+        }
+      ],
+      "eli_date_differs_from_date_consolidated": 431,
+      "missing_frbr_version_number": 1,
+      "missing_eli": 6,
+      "missing_date_consolidated": 147
+    },
+    "edge_cases": {
+      "acts_with_tables_count": 30,
+      "acts_with_tables_sample": [
+        "1970/198",
+        "1992/1535",
+        "1993/1501",
+        "1994/1469",
+        "2002/27",
+        "2007/680",
+        "2009/1705",
+        "2012/916",
+        "2014/527",
+        "2014/610",
+        "2014/917",
+        "2015/236",
+        "2015/237",
+        "2015/819",
+        "2016/1039"
+      ],
+      "acts_with_images_count": 9,
+      "acts_with_images_sample": [
+        "1991/62",
+        "1993/1501",
+        "1994/1384",
+        "2007/1490",
+        "2013/613",
+        "2014/527",
+        "2018/729",
+        "2018/90",
+        "2020/1104"
+      ],
+      "acts_with_pdf_links_count": 68,
+      "acts_with_pdf_links_sample": [
+        "1734/4-000",
+        "1889/39-001",
+        "1895/37-001",
+        "1991/1512",
+        "1992/1535",
+        "1993/1501",
+        "1993/358",
+        "1994/1469",
+        "1995/1558",
+        "1996/1266",
+        "1998/555",
+        "1998/611",
+        "2000/1236",
+        "2001/1345",
+        "2002/1290"
+      ],
+      "acts_with_empty_body": [],
+      "acts_with_attachments_count": 0,
+      "acts_with_attachments_sample": [],
+      "acts_with_conclusions_count": 0,
+      "acts_with_repealed_by_count": 102,
+      "acts_with_is_in_force_false_count": 119,
+      "acts_with_non_statute_provisions_wrapper": [
+        {
+          "work_id": "1734/1-000",
+          "folder": "fin@19941083",
+          "child": "hcontainer[@name=contentAbsent]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150092",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150372",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20150386",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20210642",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20220096",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20260398",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20260687",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20260885",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20260980",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1734/4-000",
+          "folder": "fin@20261177",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20150181",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20150229",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20150368",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20191041",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20191284",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20260777",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20260795",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20260976",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        },
+        {
+          "work_id": "1889/39-001",
+          "folder": "fin@20261059",
+          "child": "hcontainer[@name=amendmentEntryIntoForceAndApplianceProvisions]"
+        }
+      ],
+      "parse_errors": [],
+      "sample_eid_strips": [
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__headingv19690323",
+          "canonical": "chp_1__heading"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_1v19870354",
+          "canonical": "chp_1__sec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_1v19870354__subsec_1v19870354",
+          "canonical": "chp_1__sec_1__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_2v19870354",
+          "canonical": "chp_1__sec_2"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_2v19870354__subsec_1v19870354",
+          "canonical": "chp_1__sec_2__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_3v19940058",
+          "canonical": "chp_1__sec_3"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_3v19940058__subsec_1v19940058",
+          "canonical": "chp_1__sec_3__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_4v19870354",
+          "canonical": "chp_1__sec_4"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_4v19870354__subsec_1v19870354",
+          "canonical": "chp_1__sec_4__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_5v19870354",
+          "canonical": "chp_1__sec_5"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_6av19861049",
+          "canonical": "chp_1__sec_6a"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_6av19861049__subsec_1v19861049",
+          "canonical": "chp_1__sec_6a__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_6av19861049__subsec_2v19861049",
+          "canonical": "chp_1__sec_6a__subsec_2"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_8v19911052",
+          "canonical": "chp_1__sec_8"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_8v19911052__subsec_1v19911052",
+          "canonical": "chp_1__sec_8__subsec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_1__sec_10v19760350",
+          "canonical": "chp_1__sec_10"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_2v19911052",
+          "canonical": "chp_2"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_2v19911052__headingv19911052",
+          "canonical": "chp_2__heading"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_2v19911052__sec_1v20140339",
+          "canonical": "chp_2__sec_1"
+        },
+        {
+          "work_id": "1734/4-000",
+          "raw": "chp_2v19911052__sec_1v20140339__subsec_1v20140339",
+          "canonical": "chp_2__sec_1__subsec_1"
+        }
+      ]
+    }
+  }
+}
