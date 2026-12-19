@@ -1,112 +1,79 @@
-# Finlex Akoma Ntoso Legal Diff & Timeline Visualizer
+# Finlex Diff — Finnish Legal Diff & Timeline Visualizer
 
-Local-first visualizer for Finnish consolidated legislation (*Ajantasaistettu lainsäädäntö*), built around IDE/Git diff paradigms: inline blame gutters, churn heatbars, word-level semantic diffs, edge-of-screen commit timeline rail, and a pan/zoom spatial canvas.
+**Live demo:** https://bonoboapina.github.io/finlex-visualizer-public/
 
-See [design.md](./design.md) for the full architecture and UX specification.
-
----
-
-## Project Status
-
-### ✅ Completed: Phase 0 (Corpus Audit) & Phase 1 (Offline Python ETL)
-
-1. **Corpus Discovery & Structural Audit**
-   - [etl/audit_corpus.py](./etl/audit_corpus.py) scanned all **56,590 acts** (`1734`–`2026`, **66,582** `fin@*` snapshots) and deep-audited **772 XML snapshots** across 347 stratified acts, producing [data_format/corpus_profile.json](./data_format/corpus_profile.json).
-   - Key Finlex AKN 3.0 quirks verified and handled:
-     - **Stale XML metadata:** Late-2026 exports occasionally leave `FRBRversionNumber` and `FRBRalias[@name="eli"]` stale relative to the folder/URI version (`fin@YYYYNNNN`), and `dateConsolidated` often reflects the batch export date (`2026-04-17`). Version identity uses the `fin@` folder/`FRBRuri`, and consolidation dates reconcile the ELI URI date vs. `dateConsolidated`.
-     - **No standard AKN temporal markup:** `@wId`, `@status`, `@period`, `<lifecycle>`, `<temporalData>`, `<ins>`, and `<del>` do not appear in the consolidated corpus; change history comes from consecutive `fin@*` snapshots, `finlex:originalVersion`, and unordered `<finlex:amendedBy>` entries.
-     - **Sibling duplicate provisions (`multipleVersions`):** Acts such as `1734/4-000` embed multiple temporal/conditional variants of the same canonical `eId` in one snapshot (often separated by `<hcontainer name="noteAuthorial">`). Colliding siblings are disambiguated (`__v{origVer}` / `__dup{k}` + `variantOf`) instead of overwriting nodes.
-     - **Edge cases:** `<part>` above `<chapter>`, `<intro>`/`<wrapUp>`, `statuteTextWrapper`, `contentAbsent` (empty repealed acts), missing `eId` on `<paragraph>`, repealed `<section>` stubs missing `<num>`, `<foreign><finlex:latex>`, embedded `<table>`s, `attachments`, `entryIntoForce_*` anchors, `conclusions`, and partial `media/` folders on intermediate snapshots.
-
-2. **TypeScript Data Contracts**
-   - [data_format/schema.ts](./data_format/schema.ts) defines `ActBundle`, `ActVersionMeta`, `ProvisionTimeline`, `ProvisionRevision`, `ContentBlock`, and `CatalogEntry`.
-
-3. **Offline ETL Pipeline ([etl/](./etl/))**
-   - Built with Python + `uv` + `lxml` (no Node required):
-     - [etl/finlex_etl/models.py](./etl/finlex_etl/models.py) — normalized AST dataclasses.
-     - [etl/finlex_etl/parser.py](./etl/finlex_etl/parser.py) — AKN 3.0 parser, canonical `eId` stripping (`v\d{8}(?=__|$)`), sibling variant disambiguation, `<finlex:amendedBy>` joining, and block/ref extraction.
-     - [etl/finlex_etl/diff_engine.py](./etl/finlex_etl/diff_engine.py) — node alignment (`@wId` → exact `canonicalId` → chapter-scoped trigram/`SequenceMatcher` similarity $\ge 0.72$ for `RENUMBERED`), lossless whitespace-preserving word diffs (`diffFromPrev`), sparse `ProvisionTimeline` builder, and round-trip invariant verifier (`verify_bundle_roundtrip`).
-     - [etl/finlex_etl/cli.py](./etl/finlex_etl/cli.py) — `finlex-etl` CLI (`--act`, `--limit`, `--multi-version-only`, `--workers`, `--verify`, `--copy-media`).
-   - Verified with [etl/tests/test_etl.py](./etl/tests/test_etl.py) (`9/9` passing, including real-corpus round-trip checks on `2018/729`, `1734/1-000`, `2022/824`, `2017/79`, and `1734/4-000`).
-
-4. **Compiled Corpus Output (`dist/`, ~1.3 GB total — not intended for git)**
-   - `56,590` acts (`1,952` multi-version acts), `66,582` versions, `846,280` canonical nodes, `363,125` amendment operations.
-   - `dist/acts/{year}_{number}.json.gz` (**297 MB** total) — compressed `ActBundle` files.
-   - `dist/catalog.json.gz` (**3.8 MB**) — full act index for client-side search / `Cmd+K`.
-   - `dist/catalog.sqlite` (**20 MB**) — SQLite database with `acts` and `acts_fts` (FTS5).
-   - `dist/media/{year}_{number}/` (**962 MB**) — deduplicated images and `corrigenda/` PDFs.
+An IDE-style viewer for Finnish consolidated legislation (*Ajantasaistettu lainsäädäntö*), inspired by Git diff, blame gutters, and spatial research canvases. Built to make statutory amendment history readable at a glance — entirely as a static web app on GitHub Pages with no backend server.
 
 ---
 
-### ✅ Completed: Phase 2 (MVP SPA) & Phase 3 (Spatial Canvas) (`web/`)
+## What It Does
 
-Built with **React 19 + TypeScript + Vite 8 + Tailwind CSS v4 + Zustand + `@tanstack/react-virtual` + `diff` + KaTeX + Lucide**. Verified via `tsc -b && vite build` and live browser testing against the 20-act environmental corpus subset (`2014/527` *Ympäristönsuojelulaki* 55 versions, `1994/1415` *Merensuojelulaki*, `2011/646` *Jätelaki*, etc.).
-
-1. **Data Serving & State Layer**
-   - [web/vite.config.ts](./web/vite.config.ts) — dev/preview middleware serving `/catalog.json.gz`, `/acts/*.json.gz`, and `/media/*` directly from `../dist/` with `Content-Type: application/json; charset=utf-8` + `Content-Encoding: gzip`.
-   - [web/src/lib/dataLoader.ts](./web/src/lib/dataLoader.ts) — cached loader with gzip magic-byte auto-detection (`DecompressionStream("gzip")` fallback for static hosts).
-   - [web/src/lib/astHelpers.ts](./web/src/lib/astHelpers.ts) & [web/src/lib/diffHelpers.ts](./web/src/lib/diffHelpers.ts) — single-version and arbitrary $V_a \leftrightarrow V_b$ tree flattening, on-demand word diffs (`diff`), character-range text-selection history tracing, and AKN `<ref>` parsing.
-   - [web/src/store/useAppStore.ts](./web/src/store/useAppStore.ts) — main app store + isolated transient [`useScrubStore`](./web/src/store/useAppStore.ts) so timeline hover/scrubbing never re-renders the virtualized document tree.
-
-2. **Phase 2 — Core IDE-Style Legal Reader**
-   - **Command Palette (`Cmd+K`):** [CommandPalette.tsx](./web/src/components/CommandPalette.tsx) searches `catalog.json.gz` (title, `workId`, `docNumber`, keywords, branch) and switches to in-act section jump (`§` / `#` / `Tab`).
-   - **Virtualized Statute Reader:** [StatuteReader.tsx](./web/src/components/StatuteReader.tsx), [ProvisionRow.tsx](./web/src/components/ProvisionRow.tsx), and [RichContent.tsx](./web/src/components/RichContent.tsx) render `treeByVersion[v]` with `data-canonical-id`, legal numbering, `<table>`s, KaTeX `<finlex:latex>`, `media/` images (with fallback), `variantOf` / `noteAuthorial` badges, and toggleable extra trees (*Voimaantulo*, *Liitteet*, *Päätössanat*).
-   - **Hover Scoping & Gutter Blame:** [ScopeBreadcrumbBar.tsx](./web/src/components/ScopeBreadcrumbBar.tsx) + 3px churn heatbar + blame badges (`5.12.2024/754 · N`) + pin-to-timeline filtering.
-   - **Edge-of-Screen Timeline Rail:** [TimelineRail.tsx](./web/src/components/TimelineRail.tsx) with log-scaled stacked churn bars, transient hover commit preview card, `Click` to snap to $V_t$, `Shift+Click` for $V_a \leftrightarrow V_b$ compare mode (+ *"Vain muutokset"* filter), and node-scoped dimming.
-   - **Inline & Text-Selection History Drawer:** [ProvisionHistoryDrawer.tsx](./web/src/components/ProvisionHistoryDrawer.tsx) (Unified / Side-by-Side / Clean tabs, `H` shortcut) + floating phrase-selection history chip when highlighting text inside a provision.
-   - **Reference Peek & Metadata:** [ReferencePeekCard.tsx](./web/src/components/ReferencePeekCard.tsx) resolves `#entryIntoForce_*` anchors and cross-statute `/akn/` links live; [ActMetadataModal.tsx](./web/src/components/ActMetadataModal.tsx) displays ELI URI, keywords, pending HE proposals, repeals, and corrigenda.
-   - **Theme & Typography:** Light/Dark mode + Serif/Sans reader font toggle in [TopBar.tsx](./web/src/components/TopBar.tsx).
-
-3. **Phase 3 — Spatial Canvas (`web/src/components/canvas/`)**
-   - [SpatialCanvas.tsx](./web/src/components/canvas/SpatialCanvas.tsx) & [useCanvasStore.ts](./web/src/store/useCanvasStore.ts) — GPU-accelerated `translate3d(x, y, 0) scale(z)` infinite viewport with `requestAnimationFrame` damped-inertia panning, cursor-centered trackpad pinch/`Ctrl+scroll` zoom, zoom/fit HUD (`F`), topological auto-layout (`Järjestä`), and interactive [CanvasMinimap.tsx](./web/src/components/canvas/CanvasMinimap.tsx).
-   - [CanvasCardShell.tsx](./web/src/components/canvas/CanvasCardShell.tsx), [StatuteCardBody.tsx](./web/src/components/canvas/StatuteCardBody.tsx), [DiffCardBody.tsx](./web/src/components/canvas/DiffCardBody.tsx), and [AnchorCardBody.tsx](./web/src/components/canvas/AnchorCardBody.tsx) — draggable/resizable HTML cards preserving native text selection and inner scroll.
-   - [BezierEdgeLayer.tsx](./web/src/components/canvas/BezierEdgeLayer.tsx) — world-space SVG cubic-bezier connectors with smart port routing, arrowheads, and readable Finnish midpoint pill labels.
-   - **Phase 2 ↔ Phase 3 Integration:** `Lukija | Kangas` switcher in `TopBar`, *"Irrota kankaalle"* tear-off from `ProvisionHistoryDrawer`, and *"Kankaalle"* spawn from `ReferencePeekCard`.
+- **IDE-Style Statute Reader:** Virtualized reading view for long statutes with legal numbering, tables, LaTeX formulas, attachments, entry-into-force (*Voimaantulo*) blocks, and Light/Dark + Serif/Sans typography controls.
+- **Gutter Blame & Churn Heatbar:** Every provision shows a 3px churn heatbar and blame badge (`statute · revision count`) indicating when it last changed and how frequently it has been amended.
+- **Interactive Timeline Rail:** Edge-of-screen commit timeline with log-scaled stacked churn bars. Click any version to jump in time, or **click-and-drag** (or `Shift+Click`) across two points to diff arbitrary versions $V_a \leftrightarrow V_b$ with a *"Vain muutokset"* (changed-only) filter.
+- **Provision & Phrase History Tracing:** Inspect full revision history (Unified / Side-by-Side / Clean views) for any provision, or **highlight any phrase** inside a section to filter its history to the exact revisions that introduced or modified that text.
+- **Inline Cross-Reference Peek:** Hover or click `#entryIntoForce_*` anchors and statutory `<ref>` links to preview referenced provisions without losing your place.
+- **Spatial Canvas (`Kangas`):** Pan/zoom infinite workspace for comparing multiple statutes or torn-off diffs side-by-side, with per-card $V_a \leftrightarrow V_b$ version diffing, bezier links, topological auto-layout, minimap, `localStorage` persistence, and shareable `#canvas=` links.
+- **Browser-First Caching:** Bundles are stored in your browser's **`IndexedDB`** (`finlex-static-cache-v1`) with an offline app-shell Service Worker, so repeat visits and switching between previously opened laws are instant.
 
 ---
 
-### ✅ Static GitHub Pages Branch (`feat/gh-pages-static`) — Top 50 Laws + Browser IndexedDB Cache
+## Architecture (Zero-Backend Static)
 
-This branch builds on `feat/finlex-api-only` to run as a **100% pure static frontend on GitHub Pages** with **zero backend servers**, using the user's browser as the persistent cache and Finlex Open Data directly for heavy media/PDFs:
-
-- **Top-50 Static Corpus Builder ([etl/finlex_etl/build_static_corpus.py](./etl/finlex_etl/build_static_corpus.py)):**
-  - CLI (`finlex-build-static`) compiles 50 major Finnish consolidated statutes (text-only gzipped `ActBundle` JSONs, level 9) into `web/public/data/acts/{slug}.json.gz`, `catalog.json.gz`, and `manifest.json`.
-  - GitHub Actions workflow ([.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml)) caches and refreshes the 50-law dataset weekly, builds `web/dist` with `VITE_BASE_PATH="/<repo>/"`, and deploys to GitHub Pages.
-  - **GitHub Pages setup:** In repo **Settings → Pages → Build and deployment → Source**, choose **GitHub Actions**.
-- **Browser `IndexedDB` Persistent Cache ([web/src/lib/idbCache.ts](./web/src/lib/idbCache.ts), [web/src/lib/dataLoader.ts](./web/src/lib/dataLoader.ts)):**
-  - Auto-decompresses gzipped static `.json.gz` files (`DecompressionStream("gzip")`) and caches them permanently in **`IndexedDB`** (`finlex-static-cache-v1`) with version invalidation against `catalog.json.gz`, offline catalog fallback, cache stats display, and a **"Tyhjennä"** button in [ActMetadataModal.tsx](./web/src/components/ActMetadataModal.tsx).
-  - Heavy images (`<img>`) and corrigenda PDFs (`<a>`) resolve **directly** to `https://opendata.finlex.fi/finlex/avoindata/v1/...` (0 B static storage, 0 proxy bandwidth; corrigenda links automatically fall back from `fin@latest` to concrete `fin@YYYYNNNN` / `fin@` versions to avoid Finlex's `404` quirk).
-- **Installable PWA Shell:** [manifest.webmanifest](./web/public/manifest.webmanifest) + offline app-shell Service Worker ([sw.js](./web/public/sw.js)) registered in production builds.
-- **Completed UI Polish Items:**
-  - Click-and-drag range selection on [TimelineRail.tsx](./web/src/components/TimelineRail.tsx) (purely local drag state until `pointerup`, honoring Guardrail #3) alongside `Shift+Click` and atomic `setVersionRange`.
-  - Spatial Canvas persistence via debounced `localStorage` (`finlex_canvas_state_v1`) + shareable **`#canvas=...`** URL hash with **"Kopioi linkki"** button in [SpatialCanvas.tsx](./web/src/components/canvas/SpatialCanvas.tsx).
-  - Per-card $V_a \leftrightarrow V_b$ version comparison (`Vertaa` toggle, second version selector, *"Vain muutokset"* filter, inline word diffs) inside [StatuteCardBody.tsx](./web/src/components/canvas/StatuteCardBody.tsx).
-  - Pure static `Cmd+K` search with `useDeferredValue` and external `Finlex.fi` links for statutes outside the top 50; zero 404 requests in [ReferencePeekCard.tsx](./web/src/components/ReferencePeekCard.tsx).
+1. **Weekly Data Build (GitHub Actions):** [finlex-build-static](./etl/finlex_etl/build_static_corpus.py) fetches Finnish Akoma Ntoso 3.0 XML snapshots for the **top 50 consolidated Finnish laws** from the [Finlex Open Data API v1](https://opendata.finlex.fi/swagger-ui/index.html), computes normalized ASTs and word-level diffs, and writes level-9 gzipped JSON bundles (`~7.7 MB` total).
+2. **Static SPA (GitHub Pages):** The React + TypeScript + Vite frontend compiles into `web/dist/` (`~9.6 MB` including all 50 laws) and deploys via [.github/workflows/deploy-pages.yml](./.github/workflows/deploy-pages.yml).
+3. **On-Demand Heavy Media:** Embedded images (`<img>`) and corrigenda PDFs (`<a>`) are never copied into the repo or Pages artifact — they load directly from `opendata.finlex.fi` only when viewed or clicked (`0 B` hosted media).
 
 ---
 
-## Development & Verification Commands
+## Strengths
 
-### Build the Top-50 Static Corpus (Optional Locally; Automated in GitHub Actions)
+- **Zero infrastructure & zero hosting cost:** Runs 100% on GitHub Pages with no API server, database, or proxy to maintain.
+- **Lightweight footprint:** `~7.7 MB` of gzipped text data (`~9.6 MB` total site build) compared to `~1.3 GB` for the full offline Finlex corpus.
+- **Fast, local-first UX:** Once a statute is opened, it is cached in browser `IndexedDB` for instant reloads and offline reading; word diffs, timeline scrubbing, and spatial canvas layouts all run client-side.
+- **Shareable research state:** Spatial Canvas layouts persist automatically in `localStorage` and can be shared via `#canvas=` URL hashes.
+- **Automated updates:** GitHub Actions refreshes the 50-law dataset every Monday at 04:00 UTC (and supports manual refresh via `workflow_dispatch`).
+
+## Weaknesses & Limitations
+
+- **Curated 50-law subset only:** Because Finlex Open Data does not return CORS headers on XML/JSON endpoints, a pure static browser app cannot fetch arbitrary unbundled statutes directly from `opendata.finlex.fi`. Statutes outside the bundled top 50 link out to `Finlex.fi` instead. *(Supporting all 56,000+ laws on demand requires a small backend proxy.)*
+- **Weekly freshness, not real-time:** Statutory updates appear after the scheduled weekly build (or a manual workflow run), not immediately upon publication in Finlex.
+- **Finnish (`fin`) language only:** Swedish (`swe`) versions are intentionally skipped to keep the static bundle small.
+- **Media & PDFs require internet access:** Images (e.g., traffic signs in *Tieliikennelaki*) and corrigenda PDFs stream directly from Finlex and are not cached offline.
+- **Slow cold CI builds:** Fetching all 50 multi-version statutes from scratch takes ~10–12 minutes due to Finlex API rate-limit pacing (subsequent pushes reuse the GitHub Actions cache and build in ~1 minute).
+- **Informational tool only:** Parsed automatically from Finlex Akoma Ntoso XML (which has historical metadata quirks across older exports). Always verify legally binding wording against official [Finlex.fi](https://www.finlex.fi/) publications.
+
+---
+
+## Local Development
+
 ```bash
+# 1. Build the top-50 static dataset locally into web/public/data/
 uv run --directory etl finlex-build-static --out ../web/public/data --skip-existing
-# Or without host Python:
+
+# 2. Run the frontend dev server
+cd web && npm install && npm run dev
+```
+
+Or using Docker (no local Node/Python needed):
+
+```bash
 docker compose --profile build run --rm builder
-```
-
-### Run Pure Static Frontend Locally
-```bash
-# With Docker (zero host Node needed):
 docker compose up
-# Or directly:
-cd web && npm run dev
 ```
 
-### Automated Tests & GitHub Pages Production Build
+### Tests & Production Build
+
 ```bash
-# Python ETL, API & static builder tests
+# Python ETL & static builder tests
 uv run --directory etl pytest -v
 
-# Frontend Vitest unit tests, lint, and subpath production build
-cd web && npm test && npm run lint && VITE_BASE_PATH="/finlex-visualizer/" npm run build
+# Frontend unit tests, lint, and subpath production build
+cd web && npm test && npm run lint && VITE_BASE_PATH="/finlex-visualizer-public/" npm run build
 ```
+
+---
+
+## Data Source
+
+Legislation data is sourced from the **Finlex Open Data API v1** (`https://opendata.finlex.fi/finlex/avoindata/v1`, Akoma Ntoso 3.0 XML), maintained by the Ministry of Justice of Finland.
